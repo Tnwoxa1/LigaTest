@@ -1,0 +1,107 @@
+package page;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import page.BasePage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class TextBox extends BasePage {
+    public TextBox(WebDriver driver) {
+        super(driver);
+    }
+    //public By header = By.xpath("//div[@class='main-header' and text()='Text Box']");
+    //public By inputLocator = By.xpath("//*[@placeholder=''%s]");
+    public By inputLocator = By.xpath("//input[@type='text' and @class ='form-control' and @id ='my-text-id'");////input[@type='text' and @class ='form-control' and @id ='my-text-id'
+    public By TextArea = By.xpath("//textarea[@class='form-control' and @name='my-textarea']");
+    public By passwordLocator = By.xpath("//input[@type='password']");
+
+
+    public By currentAddressLocator = By.id("currentAddress");
+    public By permanentAddressLocator = By.id("permanentAddress");
+    public By buttonLocator = By.id("submit");
+    public By outputId = By.xpath("//p[@id]");
+    public static final String OUTPUT_XPATH = "//div[@id='output']//p[@id='%s']";
+
+//    public boolean isPageOpen(){
+//        return driver.findElement(header).isDisplayed();
+//    }
+
+    /**
+     * Метод вставляет текст в найденный вебэлемент
+     * @param fullName переменная в которой указывается, какой текст необходимо вставить в поле
+     */
+    public void setFullName(String fullName){
+
+        driver.findElement(inputLocator).sendKeys(fullName);
+    }
+
+    public void setPassword(String fullName){
+
+        driver.findElement(passwordLocator).sendKeys(fullName);
+    }
+
+
+
+    public void setTextArea(String fullName) {
+
+        driver.findElement(TextArea).sendKeys(fullName);
+    }
+
+
+
+    public void setCurrentAddress(String address) {
+        driver.findElement(currentAddressLocator).sendKeys(address);
+    }
+
+    public void setPermanentAddress(String address) {
+
+        driver.findElement(permanentAddressLocator).sendKeys(address);
+    }
+    public void clickSubmit() {
+
+        driver.findElement(buttonLocator).click();
+    }
+    public void setAllFieldAndSubmit(String fullName, String email, String curAddr, String permAddr){
+        setFullName(fullName);
+        //setEmail(email);
+        setCurrentAddress(curAddr);
+        setPermanentAddress(permAddr);
+        clickSubmit();
+    }
+    public List<WebElement> getOutput(){
+        return driver.findElements(outputId);
+    }
+
+    /**
+     * Метод извлекает текст из локатора
+     * Метод String.format подставлет в текст переменной OUTPUT_XPATH (строка 23) вместо символов %s слово name
+     * далее это текст записывается в переменную locator
+     * после чего драйвер ищет элемент с xpath локатором и вытаскивает из него текст
+     * @return возвращает полученный текст, который можно использовать для дальнейших проверок
+     */
+    public String getOutputName() {
+        String locator = String.format(OUTPUT_XPATH, "name");
+        return driver.findElement(By.xpath(locator)).getText();
+    }
+
+    public String getOutputEmail() {
+        String locator = String.format(OUTPUT_XPATH, "email");
+        return driver.findElement(By.xpath(locator)).getText();
+    }
+
+    public String getOutputCurAddr() {
+        String locator = String.format(OUTPUT_XPATH, "currentAddress");
+        return driver.findElement(By.xpath(locator)).getText();
+    }
+
+    public String getOutputPermAddr() {
+        String locator = String.format(OUTPUT_XPATH, "permanentAddress");
+        return driver.findElement(By.xpath(locator)).getText();
+    }
+//    public void clearInputEmail(){
+//        driver.findElement(emailLocator).clear();
+//    }
+}

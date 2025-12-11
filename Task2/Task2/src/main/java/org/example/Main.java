@@ -8,7 +8,7 @@ public class Main {
         //System.out.println("Hello world!");
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.get("http://85.192.34.140:8081/");
+        driver.get("https://www.selenium.dev/selenium/web/web-form.html");
         driver.quit();
 
     }
